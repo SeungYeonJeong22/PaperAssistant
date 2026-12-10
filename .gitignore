@@ -1,0 +1,5 @@
+# 설치 스크립트가 받는 설치 파일과 기본 설치 위치 (저장소에는 올리지 않는다)
+PaperAssistant_Setup.exe
+PaperAssistant/
+*.dmg
+.DS_Store

@@ -1,0 +1,86 @@
+# 설치 · 제거 스크립트 시험: 이 저장소의 스크립트로 최신 릴리스를 받아 설치하고 지운다.
+# 빌드 서버에서, 임시 폴더만 쓴다 (앱은 임시 응용 프로그램 폴더, 데이터는 임시 폴더 · 임시 홈)
+name: Install scripts
+
+on:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install script downloads the latest setup, without the "from the internet" mark
+        shell: pwsh
+        env:
+          PA_DOWNLOAD_ONLY: '1'
+        run: |
+          & .\설치_Windows.cmd
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if (-not (Test-Path .\PaperAssistant_Setup.exe)) { exit 1 }
+          if (Get-Item .\PaperAssistant_Setup.exe -Stream Zone.Identifier -ErrorAction SilentlyContinue) { Write-Error 'the downloaded setup has the internet mark'; exit 1 }
+
+      - name: Install, move the exe, find the install, uninstall (temporary folders)
+        shell: bash
+        run: |
+          # 확인은 한 줄에 하나
+          ./PaperAssistant_Setup.exe --quiet --dir "$RUNNER_TEMP/pa_prog" --data "$RUNNER_TEMP/pa_data"
+          P="$RUNNER_TEMP/pa_prog/PaperAssistant"
+          D="$RUNNER_TEMP/pa_desk"
+          mkdir -p "$D"
+          test -f "$P/PaperAssistant.exe"
+          grep -q app.paperassistant "$P/paths.json"
+          mv "$P/PaperAssistant.exe" "$D/PaperAssistant.exe"
+          F=$(PA_SCAN_ROOTS="$(cygpath -w "$RUNNER_TEMP")" powershell -NoProfile -ExecutionPolicy Bypass -File tools/find_windows.ps1)
+          echo "$F"
+          echo "$F" | grep -q pa_prog
+          PA_SCAN_ROOTS="$(cygpath -w "$D")" "$P/Uninstall.exe" --quiet
+          for i in $(seq 1 30); do [ -e "$P" ] || break; sleep 1; done
+          test ! -e "$D/PaperAssistant.exe"
+          test ! -e "$P"
+          echo "::notice::install script downloads the latest setup; the install is found and removed"
+
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install script puts the latest app in a temporary Applications folder, without quarantine
+        run: |
+          test -x ./설치_macOS.command
+          test -x ./제거_macOS.command
+          test -x tools/uninstall_mac.sh
+          A="$RUNNER_TEMP/apps"
+          mkdir -p "$A"
+          PA_APPS="$A" ./설치_macOS.command < /dev/null
+          test -d "$A/PaperAssistant.app"
+          [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$A/PaperAssistant.app/Contents/Info.plist")" = app.paperassistant ]
+          ! xattr -p com.apple.quarantine "$A/PaperAssistant.app" 2>/dev/null
+          ditto "$A/PaperAssistant.app" "$RUNNER_TEMP/spare.app"
+
+      - name: Uninstall script asks, then removes (temporary home and Applications folder)
+        run: |
+          H="$RUNNER_TEMP/home"
+          A="$RUNNER_TEMP/apps"
+          mkdir -p "$H/Library/Application Support/PaperAssistant/sessions" "$H/Library/Caches/app.paperassistant"
+          echo '{}' > "$H/Library/Application Support/PaperAssistant/usage.json"
+          printf 'n\n' | PA_HOME="$H" PA_APPS="$A" ./제거_macOS.command
+          test -d "$A/PaperAssistant.app"
+          printf 'y\ny\n' | PA_HOME="$H" PA_APPS="$A" ./제거_macOS.command
+          test ! -e "$A/PaperAssistant.app"
+          test ! -e "$H/Library/Application Support/PaperAssistant"
+          test ! -e "$H/Library/Caches/app.paperassistant"
+
+      - name: An app moved to the Desktop is found
+        run: |
+          mkdir -p "$HOME/Desktop/moved"
+          ditto "$RUNNER_TEMP/spare.app" "$HOME/Desktop/moved/PaperAssistant.app"
+          L=$(bash tools/uninstall_mac.sh list)
+          echo "$L"
+          echo "$L" | grep -q "Desktop/moved/PaperAssistant.app"
+          echo "::notice::install script puts the latest app in place; uninstall asks, removes, and finds a moved app"
