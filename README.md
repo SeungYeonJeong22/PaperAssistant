@@ -6,7 +6,7 @@ PDF 논문을 읽으면서 번역과 설명, 논문 분석, 질문과 토론, �
 - 프로그램은 무료, 쓴 양은 각자의 ChatGPT 플랜 사용량에서 빠짐
 - 서버나 별도 DB 없이 로컬 컴퓨터에만 저장
 
-현재 버전: v1.0.27 · 바뀐 점은 [CHANGELOG.md](CHANGELOG.md)
+현재 버전: v1.0.28 · 바뀐 점은 [CHANGELOG.md](CHANGELOG.md)
 
 ## 핵심 기능
 
@@ -153,7 +153,7 @@ git clone https://github.com/SeungYeonJeong22/PaperAssistant.git
   - 개발자에게 아무것도 보내지 않습니다 (분석 · 통계 수집 없음)
   - 비밀번호를 받지 않습니다. 로그인은 ChatGPT 화면에서만 합니다
   - 논문 · 질문 · 캡처는 답을 만들 때만 OpenAI로 보내며, 대화 기록으로 남기지 않도록 요청합니다
-  - 공개 학술 DB(OpenAlex)에는 제목 · 검색어만 보냅니다. Google Scholar · Semantic Scholar는 링크를 누르면 브라우저에서 열립니다
+  - 공개 학술 DB(OpenAlex · Crossref · arXiv)에는 제목 · 검색어만 보냅니다. Google Scholar는 링크를 누르면 브라우저에서 열립니다
   - 프로젝트 탭의 링크 확인은 누를 때만, 논문에 적힌 그 링크의 서버에만 접속합니다
 - 사용량 과다 방지
   - 로그인 전에는 세션을 만들지 않습니다
