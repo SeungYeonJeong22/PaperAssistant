@@ -6,7 +6,7 @@ PDF 논문을 읽으면서 번역과 설명, 논문 분석, 질문과 토론, �
 - 프로그램은 무료, 쓴 양은 각자의 ChatGPT 플랜 사용량에서 빠짐
 - 서버나 별도 DB 없이 로컬 컴퓨터에만 저장
 
-현재 버전: v1.0.33 · 바뀐 점은 [CHANGELOG.md](CHANGELOG.md)
+현재 버전: v1.0.34 · 바뀐 점은 [CHANGELOG.md](CHANGELOG.md)
 
 ## 핵심 기능
 

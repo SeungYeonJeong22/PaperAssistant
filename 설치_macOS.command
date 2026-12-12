@@ -59,8 +59,19 @@ DEST="${PA_APPS:-/Applications}"
 DEST="${DEST%%:*}"
 T=$(put "$DEST") || T=$(put "$HOME/Applications") || fail "응용 프로그램 폴더에 넣지 못했습니다."
 
+# 다른 응용 프로그램 폴더에 예전 앱이 남아 있으면 알린다 (그쪽을 열면 예전 버전이 뜬다. 이 앱일 때만)
+OLD=""
+for d in "$DEST" "$HOME/Applications"; do
+	o="$d/PaperAssistant.app"
+	if [ "$o" != "$T" ] && [ -d "$o" ] && [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$o/Contents/Info.plist" 2>/dev/null)" = "$BID" ]; then OLD="$o"; fi
+done
+
 echo
 echo " 설치했습니다: $T"
+if [ -n "$OLD" ]; then
+	echo " 예전 앱이 다른 곳에도 남아 있습니다: $OLD"
+	echo " 그쪽을 열면 예전 버전이 뜹니다. Finder에서 휴지통으로 옮겨 주세요."
+fi
 echo " 응용 프로그램 폴더(또는 Launchpad)에서 PaperAssistant를 여세요."
 echo " 지울 때는 이 폴더의 제거_macOS.command를 더블클릭합니다."
 finish 0
