@@ -1,4 +1,4 @@
-# 가이드 (PaperAssistant v1.0.38)
+# 가이드 (PaperAssistant v1.0.39)
 
 - [기능 가이드](PaperAssistant_기능가이드.pdf)
 - [활용 가이드](PaperAssistant_활용가이드.pdf)
