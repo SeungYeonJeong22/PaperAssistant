@@ -5,6 +5,7 @@
 #   quit     실행 중인 PaperAssistant를 끝낸다
 #   remove   지운다. 지우지 못한 위치를 한 줄에 하나 (모두 지웠으면 빈 출력)
 # 지우는 곳: 이 앱(번들 ID가 app.paperassistant인 것만)과 이 앱 이름으로 된 폴더 · 파일뿐. 다른 것은 건드리지 않는다
+# 남기는 것: 데이터 위치의 link.json (ChatGPT 연결 기록, 토큰 없음). 다시 설치해도 같은 연결을 써서 ChatGPT 설정의 연결된 앱 한도에 새 항목이 늘지 않는다
 # 시험용: PA_HOME(기본 $HOME), PA_APPS(기본 /Applications:~/Applications, ':'로 구분)
 set -u
 BID=app.paperassistant
@@ -12,6 +13,12 @@ H="${PA_HOME:-$HOME}"
 APPS="${PA_APPS:-/Applications:$H/Applications}"
 [ -n "$H" ] || exit 2
 L="$H/Library"
+DATA="$L/Application Support/PaperAssistant"
+KEEP=link.json
+
+rest() {   # 데이터 위치에서 연결 기록 말고 남은 것
+	find "$DATA" -mindepth 1 -maxdepth 1 ! -name "$KEEP" 2>/dev/null
+}
 
 candidates() {   # 응용 프로그램 폴더, 그리고 (시험이 아니면) 다른 곳으로 옮긴 앱: 바탕화면 · 다운로드 · 문서, Spotlight
 	printf '%s\n' "$APPS" | tr ':' '\n' | while IFS= read -r d; do [ -n "$d" ] && printf '%s\n' "$d/PaperAssistant.app"; done
@@ -31,7 +38,7 @@ apps() {   # PaperAssistant.app 가운데 번들 ID가 맞는 것만 (디스크 
 
 items() {   # 이름<TAB>위치 (있는 것만)
 	apps | while IFS= read -r a; do printf '앱\t%s\n' "$a"; done
-	for x in "논문 · 기록 · 로그인 정보|$L/Application Support/PaperAssistant" \
+	for x in "논문 · 기록 · 로그인 정보|$DATA" \
 		"화면 저장소|$L/WebKit/$BID" \
 		"캐시|$L/Caches/$BID" \
 		"macOS가 만든 기록|$L/HTTPStorages/$BID" \
@@ -39,6 +46,7 @@ items() {   # 이름<TAB>위치 (있는 것만)
 		"macOS가 만든 기록|$L/Saved Application State/$BID.savedState" \
 		"macOS가 만든 기록|$L/Preferences/$BID.plist"; do
 		p="${x#*|}"
+		[ "$p" = "$DATA" ] && [ -f "$DATA/$KEEP" ] && [ -z "$(rest)" ] && continue   # 연결 기록만 남은 데이터 위치: 지울 것 없음
 		[ -e "$p" ] && printf '%s\t%s\n' "${x%%|*}" "$p"
 	done
 }
@@ -53,6 +61,7 @@ list)
 		case "$p" in "$H"/*) d="~${p#"$H"}" ;; *) d="$p" ;; esac
 		printf '• %s: %s (%s)\n' "$n" "$d" "$(size "$p")"
 	done
+	[ -f "$DATA/$KEEP" ] && [ -n "$(rest)" ] && printf '• 남김: ChatGPT 연결 정보 (토큰 없음 · 다시 설치하면 같은 연결)\n'
 	;;
 running)
 	if pgrep -x PaperAssistant >/dev/null 2>&1; then echo yes; else echo no; fi
@@ -65,6 +74,11 @@ quit)
 	;;
 remove)
 	items | while IFS="$(printf '\t')" read -r n p; do
+		if [ "$p" = "$DATA" ] && [ -f "$DATA/$KEEP" ]; then   # 연결 기록만 남기고 지운다
+			rest | while IFS= read -r q; do rm -rf "$q" 2>/dev/null; done
+			[ -n "$(rest)" ] && printf '%s\n' "$p"
+			continue
+		fi
 		rm -rf "$p" 2>/dev/null
 		[ -e "$p" ] && printf '%s\n' "$p"
 	done

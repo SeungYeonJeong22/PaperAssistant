@@ -6,7 +6,7 @@ PDF 논문을 읽으면서 번역과 설명, 논문 분석, 질문과 토론, �
 - 프로그램은 무료, 쓴 양은 각자의 ChatGPT 플랜 사용량에서 빠짐
 - 서버나 별도 DB 없이 로컬 컴퓨터에만 저장
 
-현재 버전: v1.0.39 · 바뀐 점은 [CHANGELOG.md](CHANGELOG.md)
+현재 버전: v1.0.40 · 바뀐 점은 [CHANGELOG.md](CHANGELOG.md)
 
 ## 핵심 기능
 
@@ -98,8 +98,8 @@ PDF 논문을 읽으면서 번역과 설명, 논문 분석, 질문과 토론, �
 
 - 가이드 PDF: [기능 가이드](docs/PaperAssistant_기능가이드.pdf) · [활용 가이드](docs/PaperAssistant_활용가이드.pdf) (설치 파일에도 포함: Windows는 프로그램 폴더, macOS는 .dmg 안)
 - 삭제
-  - Windows: 프로그램 폴더의 `Uninstall.exe` → 바탕화면부터 찾은 위치(옮긴 실행 파일 · 다른 설치 폴더 · 바로 가기 포함)가 맞는지 확인 → 체크한 곳만 삭제
-  - macOS: .dmg 안의 `Uninstall PaperAssistant` → 찾은 위치(다른 폴더로 옮긴 앱 포함) 확인 → 삭제 (앱 · 논문 · 기록 · 로그인 정보, 처음 열 때 "그래도 열기" 한 번). 앱만 지우려면 응용 프로그램의 PaperAssistant를 휴지통으로
+  - Windows: 프로그램 폴더의 `Uninstall.exe` → 바탕화면부터 찾은 위치(옮긴 실행 파일 · 다른 설치 폴더 · 바로 가기 포함)가 맞는지 확인 → 체크한 곳만 삭제 (토큰이 없는 ChatGPT 연결 정보만 남겨, 다시 설치해도 ChatGPT 설정의 연결된 앱 목록이 늘지 않음)
+  - macOS: .dmg 안의 `Uninstall PaperAssistant` → 찾은 위치(다른 폴더로 옮긴 앱 포함) 확인 → 삭제 (앱 · 논문 · 기록 · 로그인 정보. ChatGPT 연결 정보만 남김, 처음 열 때 "그래도 열기" 한 번). 앱만 지우려면 응용 프로그램의 PaperAssistant를 휴지통으로
   - 이름이 아니라 프로그램 ID(`app.paperassistant`)가 같은 것만 지움 (이름이 같은 다른 프로그램은 건드리지 않음)
 
 ### 경고 없이 설치
@@ -132,7 +132,7 @@ git clone https://github.com/SeungYeonJeong22/PaperAssistant.git
 ```
 
 - 사용량: 설정 → 사용량 (이 프로그램이 부른 횟수 · 토큰, 논문별 목록은 ▾로 접기 · 지운 세션은 목록에서 빠지고 합계에만). 남은 플랜 한도(5시간 · 주간 %)는 ChatGPT 설정 → 사용량에서 (OpenAI가 이 앱에 보내 주지 않음)
-- 로그아웃 · 다른 계정: 오른쪽 위 로그아웃 → 로그인 창의 "다른 계정으로"
+- 계정 · 로그아웃: 설정 맨 아래 "계정" → 이름 · 이메일, 빨간 로그아웃 (한 번 더 확인). 다른 계정은 로그아웃 → 로그인 창의 "다른 계정으로"
 - 연결 완전히 끊기: ChatGPT 설정 → 연결된 앱에서 PaperAssistant 해제
 
 ## 아웃풋
