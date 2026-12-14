@@ -27,6 +27,11 @@ echo
 
 # Apple 실리콘(M1 이후)인지: Rosetta로 열린 터미널에서도 맞게 (uname은 Rosetta에서 x86_64를 말한다)
 if [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ]; then ARCH=arm64; else ARCH=x86_64; fi
+if [ "$ARCH" = x86_64 ]; then   # Intel 맥용은 v1.0.41이 마지막 판 (그 뒤 릴리스에는 Apple 실리콘용만 있다)
+	BASE=https://github.com/SeungYeonJeong22/PaperAssistant/releases/download/v1.0.41
+	echo " Intel 맥: Intel용 마지막 판(v1.0.41)을 설치합니다."
+	echo
+fi
 DMG="PaperAssistant-mac-$ARCH.dmg"
 TMP=$(mktemp -d) || fail "임시 폴더를 만들지 못했습니다."
 MNT="$TMP/mnt"
