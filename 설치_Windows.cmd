@@ -4,6 +4,7 @@ setlocal EnableExtensions
 cd /d "%~dp0"
 title PaperAssistant 설치
 rem PaperAssistant 설치 (Windows): GitHub 릴리스의 최신 설치 파일을 이 폴더로 받아 설치 창을 연다.
+rem 버전: 최신 버전
 rem 브라우저가 아니라 curl로 받은 파일에는 "인터넷에서 받음" 표시가 붙지 않아 "알 수 없는 게시자" 경고가 뜨지 않는다.
 rem 받는 것은 이 폴더의 PaperAssistant_Setup.exe 하나뿐. 기본 설치 위치는 이 폴더 아래 PaperAssistant.
 rem 시험용: PA_DOWNLOAD_ONLY=1 이면 받기만 하고 설치 창은 열지 않는다.

@@ -4,6 +4,7 @@ setlocal EnableExtensions
 cd /d "%~dp0"
 title PaperAssistant 제거
 rem PaperAssistant 제거 (Windows): 설치된 프로그램 폴더를 찾아 "이 위치가 맞습니까?"를 묻고, 그 폴더의 Uninstall.exe를 연다.
+rem 버전: 최신 버전
 rem 찾는 순서: 이 폴더 아래 PaperAssistant(기본 설치 위치) → 바탕화면 → 다운로드 · 문서 · 사용자 폴더 → 이 폴더의 위.
 rem 프로그램 폴더 = Uninstall.exe와 _internal이 있고, paths.json의 프로그램 ID가 app.paperassistant인 곳 (tools\find_windows.ps1).
 rem Uninstall.exe가 지울 곳(실행 파일 · _internal이 든 폴더 · 데이터 위치 · 옮긴 실행 파일 · 바로 가기)을 보여 주고

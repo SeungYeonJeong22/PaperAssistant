@@ -1,5 +1,6 @@
 #!/bin/bash
 # PaperAssistant 제거 (macOS): 이 Mac에서 앱과 데이터를 찾아 보여 주고, 맞는지 · 정말로 지울지 물은 뒤 지운다.
+# 버전: 최신 버전
 # 찾는 곳과 지우는 일은 디스크 이미지 안 삭제 도구와 같은 tools/uninstall_mac.sh가 한다:
 #   앱: 응용 프로그램 폴더, 바탕화면 · 다운로드 · 문서로 옮긴 것, Spotlight (번들 ID가 이 앱인 것만)
 #   데이터: ~/Library/Application Support/PaperAssistant (앱이 쓰는 것과 같은 위치)와 이 앱 이름으로 된 macOS 기록
