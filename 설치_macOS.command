@@ -1,6 +1,6 @@
 #!/bin/bash
 # PaperAssistant 설치 (macOS): GitHub 릴리스의 .dmg를 받아 앱을 응용 프로그램 폴더에 넣는다.
-# arm64: 최신 버전, Intel Mac: v1.0.41
+# arm64: v1.0.46, Intel Mac: v1.0.41
 # 브라우저가 아니라 curl로 받은 파일에는 격리 표시(quarantine)가 붙지 않아 "확인되지 않은 개발자" 경고가 뜨지 않는다.
 # 받은 .dmg는 앱을 넣은 뒤 지운다. 시험용: PA_APPS (앱을 넣을 폴더, 기본 /Applications)
 cd "$(dirname "$0")" || exit 1
