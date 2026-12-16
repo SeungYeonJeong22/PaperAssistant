@@ -152,7 +152,7 @@ git clone https://github.com/SeungYeonJeong22/PaperAssistant.git
 
 ## 라이선스
 
-- 프로그램: MIT (`LICENSE`), 함께 쓰는 소프트웨어는 `THIRD_PARTY_NOTICES.md`
+- 프로그램: 사용권 (`LICENSE`, 저작권자가 허락한 사람만 사용 · 다시 배포와 수정은 허락 없이 할 수 없음), 함께 쓰는 소프트웨어는 `THIRD_PARTY_NOTICES.md`
 - PaperAssistant는 OpenAI가 만들거나 보증한 프로그램이 아닙니다
 
 ## 개인정보와 안전장치

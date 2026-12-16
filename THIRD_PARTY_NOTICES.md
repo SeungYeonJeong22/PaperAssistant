@@ -1,6 +1,6 @@
 # 함께 쓰는 소프트웨어
 
-PaperAssistant 자체는 MIT 라이선스입니다 (`LICENSE`). 아래는 프로그램에 함께 들어가거나 프로그램이 부르는 것들입니다.
+PaperAssistant 자체는 저작권자의 사용권을 따릅니다 (`LICENSE`). 아래는 프로그램에 함께 들어가거나 프로그램이 부르는 것들입니다.
 설치된 프로그램 안 `licenses` 폴더에 각 라이선스 원문이 함께 들어갑니다 (빌드가 모음).
 Windows: `PaperAssistant\_internal\licenses` · macOS: `PaperAssistant.app/Contents/Resources/licenses`
 

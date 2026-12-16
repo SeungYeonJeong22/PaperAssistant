@@ -1,21 +1,25 @@
-MIT License
+PaperAssistant 사용권
 
-Copyright (c) 2026 SeungYeonJeong
+Copyright (c) 2026 SeungYeonJeong. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. 이 프로그램(실행 파일, 설치 · 제거 스크립트, 가이드와 그림 포함)의 저작권은 저작권자에게 있습니다.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. 사용 허락: 저작권자가 직접 사용을 허락한 사람만 이 프로그램을 자신의 공부 · 연구 · 업무에
+   무료로 설치해 쓸 수 있습니다. 이 허락은 그 사람에게만 주어지며 다른 사람에게 넘길 수 없습니다.
+   내려받는 링크를 전해 받은 것만으로는 허락이 아닙니다.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. 저작권자의 서면 허락 없이는 다음을 할 수 없습니다.
+   - 프로그램을 다른 사람에게 다시 배포하거나 올리는 일 (무료 · 유료, 파일 공유 · 다른 저장소 · 웹사이트 포함)
+   - 프로그램을 팔거나 빌려주거나, 이 프로그램으로 다른 사람에게 유료 서비스를 하는 일
+   - 프로그램을 고치거나, 그 일부를 써서 다른 프로그램을 만드는 일
+   - 저작권 표시와 이 사용권을 지우는 일
+
+4. 프로그램에 함께 들어 있는 소프트웨어는 각자의 라이선스를 따릅니다
+   (THIRD_PARTY_NOTICES.md, 설치 폴더의 licenses).
+
+5. 프로그램은 있는 그대로 제공되며 어떤 보증도 하지 않습니다.
+   법이 허용하는 한, 저작권자는 프로그램 사용으로 생긴 손해에 책임지지 않습니다.
+
+6. 이 사용권을 어기면 사용 허락은 바로 끝나며, 프로그램을 지워야 합니다.
+
+7. 이 사용권은 대한민국 법을 따릅니다.
